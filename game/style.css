@@ -1,0 +1,79 @@
+/* Vela Drift — the interface is the ship's own console: dark glass, amber text, cyan accents. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #05070d; }
+/* The overlays and HUD bars set their own display, which would beat the `hidden` attribute's
+   UA rule: this keeps `hidden` meaning hidden everywhere in the console. */
+[hidden] { display: none !important; }
+body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #dfe8f2; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.hud { position: fixed; z-index: 5; }
+.dim { color: #7fa3c4; }
+
+#hud-top {
+  top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 18px;
+  padding: 10px 16px; background: linear-gradient(180deg, rgba(4, 10, 20, 0.88), rgba(4, 10, 20, 0.35) 80%, transparent);
+  font-size: 14px; letter-spacing: 0.08em;
+}
+.hud-title { font-weight: 700; color: #ffd27a; }
+.hud-spacer { flex: 1; }
+.hud-stat { color: #bfe3ff; background: rgba(20, 40, 66, 0.55); border: 1px solid rgba(127, 163, 196, 0.35);
+  padding: 3px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+
+.panel {
+  background: rgba(6, 14, 26, 0.82); border: 1px solid rgba(127, 163, 196, 0.35);
+  border-radius: 10px; padding: 12px 14px; backdrop-filter: blur(2px);
+}
+.panel-title { font-size: 12px; letter-spacing: 0.22em; color: #ffd27a; margin-bottom: 10px; }
+
+#panel-left { top: 56px; left: 14px; width: 248px; font-size: 13px; }
+.meter-row { display: flex; align-items: center; gap: 8px; margin: 7px 0; }
+.meter-label { width: 42px; color: #9db8d2; font-size: 11px; letter-spacing: 0.12em; }
+.meter { flex: 1; height: 10px; background: #12233a; border: 1px solid rgba(127, 163, 196, 0.3); border-radius: 999px; overflow: hidden; }
+.meter-fill { height: 100%; width: 100%; transition: width 0.15s linear; }
+.meter-fill.fuel { background: linear-gradient(90deg, #e8a33d, #ffd27a); }
+.meter-fill.hull { background: linear-gradient(90deg, #3fae8c, #7be3c3); }
+.meter-fill.low { background: linear-gradient(90deg, #c0392b, #ff6b5e); }
+.meter-num { width: 28px; text-align: right; font-variant-numeric: tabular-nums; }
+.res-row { display: flex; justify-content: space-between; padding: 3px 0; color: #b9cfe4; letter-spacing: 0.06em; }
+.res-num { color: #ffffff; font-weight: 700; font-variant-numeric: tabular-nums; }
+.target-line { margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(127, 163, 196, 0.25); color: #8fd8ff; font-size: 12px; min-height: 15px; }
+.scan-line { color: #ffd27a; font-size: 12px; min-height: 15px; margin-top: 2px; }
+.warn-line { color: #ff8a7a; font-size: 12px; font-weight: 700; min-height: 15px; margin-top: 2px; letter-spacing: 0.04em; }
+
+#panel-log { top: 56px; right: 14px; width: 320px; max-height: 46vh; display: flex; flex-direction: column; }
+#log-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; font-size: 12.5px; line-height: 1.45; }
+#log-list li { padding: 5px 0; border-bottom: 1px solid rgba(127, 163, 196, 0.16); color: #c9dcee; }
+#log-list li b { color: #ffd27a; }
+#log-list li .log-time { color: #6f8dab; margin-right: 6px; font-variant-numeric: tabular-nums; }
+#log-list li.discovery { color: #eaf6ff; }
+#log-list li.discovery b { color: #7be3c3; }
+
+#minimap { left: 14px; bottom: 56px; border: 1px solid rgba(127, 163, 196, 0.4); border-radius: 8px; background: rgba(4, 10, 20, 0.8); }
+
+#panel-bottom {
+  left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px;
+  background: rgba(6, 14, 26, 0.82); border: 1px solid rgba(127, 163, 196, 0.35);
+  border-radius: 999px; padding: 8px 10px 8px 18px; font-size: 12.5px; color: #9db8d2; white-space: nowrap;
+}
+#panel-bottom button, .overlay-card button {
+  font: inherit; font-weight: 700; letter-spacing: 0.08em; cursor: pointer;
+  color: #0a1420; background: #ffd27a; border: none; border-radius: 999px; padding: 8px 16px;
+}
+#panel-bottom button:hover, .overlay-card button:hover { background: #ffe1a1; }
+#panel-bottom button:disabled { opacity: 0.45; cursor: default; }
+#dock-button { background: #7be3c3; }
+
+.overlay { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(5, 12, 24, 0.30), rgba(3, 6, 12, 0.72)); }
+.overlay-card { max-width: 620px; margin: 20px; padding: 34px 40px; text-align: center;
+  background: rgba(7, 16, 30, 0.92); border: 1px solid rgba(255, 210, 122, 0.4); border-radius: 16px; }
+.kicker { font-size: 12px; letter-spacing: 0.3em; color: #7be3c3; }
+.overlay-card h1 { margin: 10px 0 2px; font-size: 52px; letter-spacing: 0.14em; color: #ffd27a; }
+.subtitle { font-size: 17px; letter-spacing: 0.18em; color: #bfe3ff; margin-bottom: 14px; }
+.story { font-size: 15px; line-height: 1.6; color: #d5e5f5; }
+.howto { text-align: left; font-size: 13.5px; line-height: 1.8; color: #b9cfe4; margin: 16px auto; max-width: 480px; }
+.foot { font-size: 12px; color: #7fa3c4; letter-spacing: 0.06em; }
+.end-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; text-align: left;
+  font-size: 14px; margin: 18px auto; max-width: 420px; color: #c9dcee; }
+.end-stats b { color: #ffffff; float: right; }

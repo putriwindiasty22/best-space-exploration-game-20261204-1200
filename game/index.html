@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vela Drift — Survey of the Kestrel Reach</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Vela Drift: fly the survey skiff SSV Lantern across the Kestrel Reach, scan seven worlds, and bring the survey home"></canvas>
+
+<div id="hud-top" class="hud" hidden>
+  <span class="hud-title">VELA DRIFT <span class="dim">· KESTREL REACH</span></span>
+  <span class="hud-spacer"></span>
+  <span id="hud-clock" class="hud-stat">SOL 1 · 00:00</span>
+  <span id="hud-score" class="hud-stat">SCORE 0</span>
+  <span id="hud-surveyed" class="hud-stat">SURVEYED 0/7</span>
+</div>
+
+<div id="panel-left" class="hud panel" hidden>
+  <div class="panel-title">SSV LANTERN</div>
+  <div class="meter-row"><span class="meter-label">FUEL</span><div class="meter"><div id="meter-fuel" class="meter-fill fuel"></div></div><span id="fuel-num" class="meter-num">100</span></div>
+  <div class="meter-row"><span class="meter-label">HULL</span><div class="meter"><div id="meter-hull" class="meter-fill hull"></div></div><span id="hull-num" class="meter-num">100</span></div>
+  <div class="res-row"><span>HELIUM-3</span><span id="res-helium" class="res-num">0</span></div>
+  <div class="res-row"><span>TITANIUM</span><span id="res-titanium" class="res-num">0</span></div>
+  <div class="res-row"><span>RELICS</span><span id="res-relics" class="res-num">0</span></div>
+  <div class="res-row"><span>CREDITS</span><span id="res-credits" class="res-num">120</span></div>
+  <div id="target-line" class="target-line">No target — click a world to set course</div>
+  <div id="scan-line" class="scan-line"></div>
+  <div id="warn-line" class="warn-line"></div>
+</div>
+
+<div id="panel-log" class="hud panel" hidden>
+  <div class="panel-title">SURVEY LOG</div>
+  <ol id="log-list"></ol>
+</div>
+
+<canvas id="minimap" width="220" height="150" class="hud" hidden aria-label="Sector minimap"></canvas>
+
+<div id="panel-bottom" class="hud" hidden>
+  <span class="keys">W/S thrust · A/D turn · E scan · click: set course · P pause · M sound</span>
+  <button id="scan-button" type="button">SCAN ◉</button>
+  <button id="dock-button" type="button" hidden>REFUEL AT ANCHORAGE</button>
+</div>
+
+<div id="title-screen" class="overlay">
+  <div class="overlay-card">
+    <div class="kicker">A SURVEY RUN IN DEEP SPACE</div>
+    <h1>VELA DRIFT</h1>
+    <div class="subtitle">Survey of the Kestrel Reach</div>
+    <p class="story">The skiff <b>SSV Lantern</b> has one tank of fuel, twelve sols, and seven
+    worlds nobody has charted. Fly out from Meridian Anchorage, scan every world in the Reach,
+    and bring the survey home before the clock — or the rocks — end the run.</p>
+    <ul class="howto">
+      <li><b>W / ↑</b> thrust &nbsp;·&nbsp; <b>S / ↓</b> brake &nbsp;·&nbsp; <b>A D / ← →</b> turn</li>
+      <li><b>Click</b> a world or open space to set course — the skiff flies itself there</li>
+      <li><b>E</b> or the SCAN button near a world to survey it (costs fuel)</li>
+      <li>Dodge the asteroid belt. Dock at Meridian Anchorage to refuel and repair.</li>
+    </ul>
+    <button id="launch-button" type="button">LAUNCH THE LANTERN ▸</button>
+    <p class="foot">Seven worlds · Helium-3, titanium and relics to find · every discovery is logged</p>
+  </div>
+</div>
+
+<div id="pause-screen" class="overlay" hidden>
+  <div class="overlay-card">
+    <h1>PAUSED</h1>
+    <p class="story">The Lantern holds station. Press <b>P</b> or click Resume to keep flying.</p>
+    <button id="resume-button" type="button">RESUME ▸</button>
+  </div>
+</div>
+
+<div id="end-screen" class="overlay" hidden>
+  <div class="overlay-card">
+    <h1 id="end-title">SURVEY COMPLETE</h1>
+    <p id="end-story" class="story"></p>
+    <div id="end-stats" class="end-stats"></div>
+    <button id="restart-button" type="button">FLY AGAIN (R) ▸</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
